@@ -1,22 +1,14 @@
-const fruit = (name) => {
-  alert('hi ' + name);
-}
+import {useState} from 'react';
+import User from './User';
 
-function App() {
-
-  function callfunc() {
-    alert("Hello World");
-  }
-
-  // const fruit = (name) => {
-  //   alert(name)
-  // }
-
-  return (
+function App(){
+const [display,setDisplay] = useState(true);
+  return(
     <div>
-      <h1>Event and function call</h1>
-      <button onClick={() => fruit("Apple")}>Click Apple</button>
-      <button onClick={() => fruit("Banana")}>Click Banana</button>
+      <h1>Toggle in React js</h1>
+      <button onClick={()=>setDisplay(!display)}>Toggle</button>
+      {/* {display?<h1>Testing</h1>:null} */}
+      {display?<User/>:null}
     </div>
   )
 }
