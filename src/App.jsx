@@ -1,28 +1,13 @@
-import User from './User'
-import Wrapper from './Wrapper'
+import { useState } from "react";
+
 function App() {
+  const [val, setVal] = useState("Samir")
   return (
     <div>
-      <h1>Props in React Js</h1>
-
-      <Wrapper color="#890220">
-        <h1>Hello Everyone</h1>
-      </Wrapper>
-
-      <Wrapper>
-        <h1>Hello Anil</h1>
-      </Wrapper>
-
-      <Wrapper>
-        <h1>Hello Admin</h1>
-        <h2 style={{ color: 'red' }}>Please Login</h2>
-      </Wrapper>
-
-
-      {/* <User name="Anil" />
-      <User name="sam" />
-
-      <User /> */}
+      <h1>Get Input field value</h1>
+      <input onChange={(event) => setVal(event.target.value)} value={val} type="text" placeholder="Enter something..." />
+      <h1>Value: {val}</h1>
+      <button onClick={() => setVal("")}>Clear Value</button>
     </div>
   )
 }
