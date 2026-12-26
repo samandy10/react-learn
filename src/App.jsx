@@ -1,26 +1,38 @@
-import { useState } from 'react';
 function App() {
-  const [gender, setGender] = useState('female');
-  const [city, setCity] = useState('delhi');
+  const userNames = ["Alice", "Bob", "Charlie", "Diana"];
+  const userData = [
+    { name: "Alice", age: 25, email: "alice@example.com", id: 1 },
+    { name: "Bob", age: 30, email: "bob@example.com", id: 2 },
+    { name: "Charlie", age: 35, email: "charlie@example.com", id: 3 },
+    { name: "Diana", age: 28, email: "diana@example.com", id: 4 }
+  ]
   return (
     <div>
-      <h1>Handle Radio and Dropdown in React js</h1>
-      <h4>Select Gender</h4>
-      <input type="radio" name="gender" value="male" id="male" onChange={(event) => setGender(event.target.value)} checked={gender == "male"} />
-      <label htmlFor="male"> Male</label>
-      <input type="radio" name="gender" value="female" id="female" onChange={(event) => setGender(event.target.value)} checked={gender == "female"} />
-      <label htmlFor="female"> Female</label>
-      <h2>Selected Gender:{gender}</h2>
-      <br></br>
-      <h4>Select City </h4>
-      <select defaultValue="delhi" onChange={(event) => setCity(event.target.value)}>
-        <option value="noida">Noida</option>
-        <option value="delhi">Delhi</option>
-        <option value="gurgaon">Gurgaon</option>
-      </select>
-      <h2>Selected City:{city}</h2>
+      <h1>Loop in JSX witd Map Function</h1>
+      <table border="1">
+        <thead>
+          <tr>
+            <td>ID</td>
+            <td>Name</td>
+            <td>Age</td>
+            <td>Email</td>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            userData.map(user => (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.name}</td>
+                <td>{user.age}</td>
+                <td>{user.email}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </div>
-  );
+  )
 }
 
 export default App;
