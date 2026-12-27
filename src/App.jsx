@@ -1,26 +1,86 @@
-import User from './User';
+import College from "./College";
 
 function App() {
-  const userNames = ["Alice", "Bob", "Charlie", "Diana"];
-  const userData = [
-    { name: "Alice", age: 25, email: "alice@example.com", id: 1 },
-    { name: "Bob", age: 30, email: "bob@example.com", id: 2 },
-    { name: "Charlie", age: 35, email: "charlie@example.com", id: 3 },
-    { name: "Diana", age: 28, email: "diana@example.com", id: 4 }
-  ]
-  return (
-    <div>
-      <h1>Reuse component in loop</h1>
-      {
-        userData.map((user) => (
-          <div key={user.id}>
-            <User user={user}/>
-          </div>
-        ))
-      }
-
-    </div>
-  )
+    const collegeData = [
+        {
+            name: "IET Alwar",
+            city: "Alwar",
+            website: "www.iet.com",
+            student: [
+                {
+                    name: "Samir",
+                    age: 23,
+                    email: "samir@test.com"
+                },
+                {
+                    name: "Anand",
+                    age: 29,
+                    email: "anand@test.com"
+                },
+                {
+                    name: "Tarun",
+                    age: 19,
+                    email: "tarun@test.com"
+                },
+            ]
+        },
+        {
+            name: "IIT Delhi",
+            city: "Delhi",
+            website: "www.delhi.com",
+            student: [
+                {
+                    name: "Samir",
+                    age: 23,
+                    email: "samir@test.com"
+                },
+                {
+                    name: "Anand",
+                    age: 29,
+                    email: "anand@test.com"
+                },
+                {
+                    name: "Tarun",
+                    age: 19,
+                    email: "tarun@test.com"
+                },
+            ]
+        },
+        {
+            name: "KCIET Hisar",
+            city: "Hisar",
+            website: "www.kciet.com",
+            student: [
+                {
+                    name: "Samir",
+                    age: 23,
+                    email: "samir@test.com"
+                },
+                {
+                    name: "Anand",
+                    age: 29,
+                    email: "anand@test.com"
+                },
+                {
+                    name: "Tarun",
+                    age: 19,
+                    email: "tarun@test.com"
+                },
+            ]
+        }
+    ]
+    return (
+        <div>
+            {/* <h1>Nested Looping with component</h1> */}
+            {
+                collegeData.map((college, index) => (
+                    <div key={index}>
+                        <College college={college}/>
+                    </div>
+                ))
+            }
+        </div>
+    )
 }
 
 export default App;
