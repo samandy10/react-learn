@@ -2,23 +2,19 @@ import { useEffect } from "react";
 
 const Counter = ({ count, data }) => {
 
-    const handleCounter = () => {
-        console.log("handleCounter called");
-    }
-
-    const handleData=()=>{
-        console.log("handleData called");
-        
-    }
-
-
     useEffect(() => {
-        handleCounter();
+        console.log("mounting phase only");
     }, [])
 
+    useEffect(() => {
+        console.log("update phase only");   //But it will also called on page load along with update phase
+    }, [count])
+
     useEffect(()=>{
-        handleData();
-    },[data,count])
+        return ()=>{
+            console.log("unmounting phase only");
+        }
+    },[])
 
     return (
         <div>
