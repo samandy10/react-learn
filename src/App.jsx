@@ -1,84 +1,31 @@
-import College from "./College";
+import { useEffect, useState } from "react"
 
 function App() {
-    const collegeData = [
-        {
-            name: "IET Alwar",
-            city: "Alwar",
-            website: "www.iet.com",
-            student: [
-                {
-                    name: "Samir",
-                    age: 23,
-                    email: "samir@test.com"
-                },
-                {
-                    name: "Anand",
-                    age: 29,
-                    email: "anand@test.com"
-                },
-                {
-                    name: "Tarun",
-                    age: 19,
-                    email: "tarun@test.com"
-                },
-            ]
-        },
-        {
-            name: "IIT Delhi",
-            city: "Delhi",
-            website: "www.delhi.com",
-            student: [
-                {
-                    name: "Samir",
-                    age: 23,
-                    email: "samir@test.com"
-                },
-                {
-                    name: "Anand",
-                    age: 29,
-                    email: "anand@test.com"
-                },
-                {
-                    name: "Tarun",
-                    age: 19,
-                    email: "tarun@test.com"
-                },
-            ]
-        },
-        {
-            name: "KCIET Hisar",
-            city: "Hisar",
-            website: "www.kciet.com",
-            student: [
-                {
-                    name: "Samir",
-                    age: 23,
-                    email: "samir@test.com"
-                },
-                {
-                    name: "Anand",
-                    age: 29,
-                    email: "anand@test.com"
-                },
-                {
-                    name: "Tarun",
-                    age: 19,
-                    email: "tarun@test.com"
-                },
-            ]
-        }
-    ]
+
+    const [counter, setCounter] = useState(0);
+    const [data, setData] = useState(0);
+
+
+    useEffect(() => {
+        // callOnce() 
+        counterFunction()
+    }, [counter,data])
+
+
+    function counterFunction() {
+        console.log("counterFunction", counter);
+    }
+
+    function callOnce() {
+        console.log("callonce function called");
+    }
+
+
     return (
         <div>
-            {/* <h1>Nested Looping with component</h1> */}
-            {
-                collegeData.map((college, index) => (
-                    <div key={index}>
-                        <College college={college}/>
-                    </div>
-                ))
-            }
+            <h1>useEffect hook</h1>
+            <button onClick={() => setCounter(counter + 1)}>Counter {counter}</button>
+            <button onClick={() => setData(data + 1)}>Data {data}</button>
         </div>
     )
 }
